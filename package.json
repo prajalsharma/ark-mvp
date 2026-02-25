@@ -1,0 +1,38 @@
+{
+  "name": "arkova",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "lint:copy": "tsx scripts/check-copy-terms.ts",
+    "test": "vitest run --config vitest.config.ts",
+    "test:rls": "vitest run --config vitest.rls.config.ts",
+    "test:all": "npm run test && npm run test:rls",
+    "typecheck": "tsc --noEmit",
+    "gen:types": "supabase gen types typescript --local > src/types/database.types.ts",
+    "db:reset": "psql postgresql://arkova_admin:arkova_test@localhost:5432/arkova_test -f scripts/db-reset.sql"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.4",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.71.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.3.4",
+    "pg": "^8.18.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5",
+    "vitest": "^3.0.9"
+  }
+}
